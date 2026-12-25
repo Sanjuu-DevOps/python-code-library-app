@@ -1,60 +1,62 @@
 ---
 services:
   db:
-    image: shaikmustafa/arshad:db
+    image: sanjuu143/pyapp:database_image
     deploy:
       replicas: 1
     ports:
       - "3306:3306"
     networks:
-      - mynetwork
+      - my_network
 
-  auth_service:
-    image: shaikmustafa/arshad:auth
+  auth:
+    image: sanjuu143/pyapp:auth_image
     deploy:
       replicas: 1
     ports:
       - "5001:5001"
     networks:
-      - mynetwork
+      - my_network 
     depends_on:
       - db
-    
+     
 
-  book_service:
-    image: shaikmustafa/arshad:book
+
+  book:
+    image: sanjuu143/pyapp:book_image
     deploy:
       replicas: 1
     ports:
       - "5002:5002"
     networks:
-      - mynetwork
+      - my_network   
     depends_on:
       - db
-  borrow_service:
-    image: shaikmustafa/arshad:borrow
+
+  borrow:
+    image: sanjuu143/pyapp:borrow_image
     deploy:
       replicas: 1
     ports:
       - "5003:5003"
     networks:
-      - mynetwork
+      - my_network  
     depends_on:
       - db
 
   frontend:
-    image: shaikmustafa/arshad:frontend
+    image: sanjuu143/pyapp:frontend
     deploy:
       replicas: 1
     ports:
       - "5000:5000"
     networks:
-      - mynetwork
+      - my_network  
     depends_on:
-      - auth_service
-      - book_service
-      - borrow_service
+      - auth
+      - book
+      - borrow          
 
 networks:
-  mynetwork:
-    driver: bridge
+  my_network:
+    driver: overlay
