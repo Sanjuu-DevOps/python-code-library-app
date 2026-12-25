@@ -9,7 +9,7 @@ services:
     networks:
       - my_network
 
-  auth:
+  auth_service:
     image: sanjuu143/pyapp:auth_image
     deploy:
       replicas: 1
@@ -22,7 +22,7 @@ services:
      
 
 
-  book:
+  book_service:
     image: sanjuu143/pyapp:book_image
     deploy:
       replicas: 1
@@ -33,7 +33,7 @@ services:
     depends_on:
       - db
 
-  borrow:
+  borrow_service:
     image: sanjuu143/pyapp:borrow_image
     deploy:
       replicas: 1
@@ -44,7 +44,7 @@ services:
     depends_on:
       - db
 
-  frontend:
+  frontend_service:
     image: sanjuu143/pyapp:frontend
     deploy:
       replicas: 1
