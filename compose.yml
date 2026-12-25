@@ -44,7 +44,7 @@ services:
     depends_on:
       - db
 
-  frontend_service:
+  frontend:
     image: sanjuu143/pyapp:frontend
     deploy:
       replicas: 1
